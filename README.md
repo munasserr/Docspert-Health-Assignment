@@ -30,8 +30,8 @@ A production-ready mini Consultation Management System built as part of a techni
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd <repository-directory>
+git clone https://github.com/munasserr/Docspert-Health-Assignment.git
+cd Docspert-Health-Assignment
 ```
 
 ### 2. Configure Environment Variables
@@ -88,7 +88,7 @@ Follow the prompts to set a username, email, and password.
 The backend starts automatically when you run `docker-compose up`. No separate step is needed.
 
 ### Frontend
-> **Note:** The frontend is maintained in a separate repository. Please refer to the [Frontend Repository](https://github.com/mock-frontend-repo-link) for setup instructions.
+> **Note:** The frontend is maintained in a separate repository. Please refer to the [Frontend Repository](https://github.com/munasserr/Docspert-Health-Assignment-Frontend) for setup instructions.
 
 Once running, point the frontend's base API URL to `http://localhost:8000/api/v1/`. Full integration details are in [`frontend_integration_guide.md`](./frontend_integration_guide.md).
 
