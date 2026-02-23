@@ -18,46 +18,16 @@ http://localhost:8000/api/v1
 
 The API is fully protected by JWT (JSON Web Tokens). Every request to a protected endpoint must include a valid `Authorization` header.
 
-### Obtain Tokens
+> **Full auth guide** (signup, login, refresh, logout — with all response bodies) is documented in [`user_auth_guide.md`](./user_auth_guide.md).
 
-**POST** `/api/v1/token/`
+### Quick Reference
 
-```json
-// Request body
-{
-  "username": "admin",
-  "password": "yourpassword"
-}
-```
-
-```json
-// 200 OK — Response body
-{
-  "access": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refresh": "eyJhbGciOiJIUzI1NiIsInR5..."
-}
-```
-
-- The `access` token is valid for **1 day**.
-- The `refresh` token is valid for **7 days**.
-
-### Refresh Access Token
-
-**POST** `/api/v1/token/refresh/`
-
-```json
-// Request body
-{
-  "refresh": "eyJhbGciOiJIUzI1NiIsInR5..."
-}
-```
-
-```json
-// 200 OK — Response body
-{
-  "access": "eyJhbGciOiJIUzI1NiIsInR5..."
-}
-```
+| Action | Endpoint | Auth Required |
+|---|---|---|
+| Signup | `POST /api/v1/auth/signup/` | No |
+| Login | `POST /api/v1/auth/login/` | No |
+| Refresh token | `POST /api/v1/auth/token/refresh/` | No |
+| Logout | `POST /api/v1/auth/logout/` | Yes |
 
 ### Attaching the Token to Requests
 

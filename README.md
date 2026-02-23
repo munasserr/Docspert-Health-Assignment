@@ -9,7 +9,7 @@ A production-ready mini Consultation Management System built as part of a techni
 | Layer | Technology |
 |---|---|
 | Backend framework | Django 5.2 + Django REST Framework |
-| Authentication | SimpleJWT |
+| Authentication | SimpleJWT + Token Blacklist |
 | Background tasks | Celery + Redis |
 | Database | PostgreSQL |
 | API docs | drf-yasg (Swagger / ReDoc) |
@@ -90,18 +90,18 @@ The backend starts automatically when you run `docker-compose up`. No separate s
 ### Frontend
 > **Note:** The frontend is maintained in a separate repository. Please refer to the [Frontend Repository](https://github.com/munasserr/Docspert-Health-Assignment-Frontend) for setup instructions.
 
-Once running, point the frontend's base API URL to `http://localhost:8000/api/v1/`. Full integration details are in [`frontend_integration_guide.md`](./frontend_integration_guide.md).
+Once running, point the frontend's base API URL to `http://localhost:8000/api/v1/`. Full integration details are in [`frontend_integration_guide.md`](./frontend_integration_guide.md) and authentication specifics are in [`user_auth_guide.md`](./user_auth_guide.md).
 
 ---
 
 ## Assumptions Made
 
-1. **User model is the default Django `auth.User`.** No custom user model was introduced to keep the scope clean. Superusers created via `createsuperuser` serve as the authenticated actors for the API.
-2. **A consultation belongs to a patient, not to a doctor/user account.** The assignment did not specify a doctor entity, so consultations are linked to `Patient` objects only.
-3. **AI summary generation is asynchronous by design.** The `generate-summary` endpoint returns a `202 Accepted` immediately and the summary is saved to the database once the background Celery task completes. The frontend is expected to poll for the updated consultation.
-4. **If no valid OpenAI API key is provided**, the system falls back to a structured mock summary instead of returning an error. This ensures the system remains fully functional in development environments without an API key.
-5. **`diagnosis` is modeled as an optional free-text field.** No coded diagnosis system (ICD-10, etc.) was implemented as the specification described it as a simple `TextField`.
-6. **CORS is fully open** (`CORS_ALLOW_ALL_ORIGINS = True`) to allow any frontend origin to connect during development. This should be tightened in production.
+1. **User authentication uses Django's default `auth.User` model.** Signup, login, logout, and token refresh are handled within the `users` app. No custom user model was introduced to keep the scope minimal and readable.
+2. **A consultation belongs to a patient, not to a specific doctor account.** The assignment did not define a doctor entity, so consultations are owned by patient records only.
+3. **AI summary generation is asynchronous by design.** The `generate-summary` endpoint returns `202 Accepted` immediately and the summary populates once the Celery task finishes. The frontend is expected to poll for the result.
+4. **If no valid OpenAI API key is provided**, the system falls back to a structured mock summary that mirrors the real output format. The system remains fully functional without an API key.
+5. **`diagnosis` is an optional free-text field.** No ICD-10 or coded diagnosis system was implemented as the spec described it as a plain `TextField`.
+6. **CORS is fully open during development** (`CORS_ALLOW_ALL_ORIGINS = True`). This should be locked down to specific origins in production.
 
 ---
 
